@@ -1,0 +1,55 @@
+/* Custom Button Styles */
+.form-actions button {
+  transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.form-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Save Button */
+.form-actions button[color="primary"] {
+  background-color: #1976d2; /* Blue */
+  color: white;
+}
+
+/* Display Button */
+.form-actions button:not([color]) {
+  background-color: #607d8b; /* Blue Grey */
+  color: white;
+}
+
+/* Update Button */
+.form-actions button[color="accent"] {
+  background-color: #ffa000; /* Amber */
+  color: white;
+}
+
+/* Delete Button */
+.form-actions button[color="warn"] {
+  background-color: #d32f2f; /* Red */
+  color: white;
+}
+/* Table Column Colors */
+.mat-column-roll {
+  background-color: #fce4ec; /* Light Pink */
+}
+
+.mat-column-name {
+  background-color: #e3f2fd; /* Light Blue */
+}
+
+.mat-column-city {
+  background-color: #e8f5e9; /* Light Green */
+}
+
+/* Header styles to ensure they stand out */
+.mat-header-cell {
+  font-weight: bold;
+  color: #333;
+  background-color: #f0f0f0; /* A neutral header background */
+}

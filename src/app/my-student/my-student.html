@@ -1,0 +1,56 @@
+<div class="container">
+  <mat-card class="form-card">
+    <mat-card-header>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="registrationForm" (ngSubmit)="saveAllData()" class="student-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Roll</mat-label>
+          <input matInput formControlName="roll" type="text" placeholder="Enter Roll Number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" type="text" placeholder="Enter Name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>City</mat-label>
+          <input matInput formControlName="city" type="text" placeholder="Enter City">
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+    <mat-card-actions class="form-actions">
+      <button mat-raised-button color="primary" type="submit" (click)="saveAllData()">Save</button>
+      <button mat-raised-button (click)="getAllData()">Display</button>
+      <button mat-raised-button color="accent" (click)="updateData()">Update</button>
+      <button mat-raised-button color="warn" (click)="deleteData()">Delete</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <div class="table-container">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+      <ng-container matColumnDef="roll" >
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Roll </th>
+        <td mat-cell *matCellDef="let student"> {{student.roll}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
+        <td mat-cell *matCellDef="let student"> {{student.name}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="city">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> City </th>
+        <td mat-cell *matCellDef="let student"> {{student.city}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    <mat-paginator #paginator
+      [pageSizeOptions]="[5, 10, 20]"
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+</div>
